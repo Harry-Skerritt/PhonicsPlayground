@@ -16,7 +16,7 @@ const App = () => {
 
     const [loadedFromLS, setLoadedFromLS] = useState(false);
 
-    let wordArray = text.trim().split('\n').filter(word => word);
+    const wordArray = text.split('\n').map(word => word.trim()).filter(Boolean);
     const isButtonEnabled = wordArray.length > 0;
 
     useEffect(() => {
@@ -165,7 +165,7 @@ const App = () => {
             </header>
 
             <main>
-                <WordEntry text={text} setText={setText} />
+                <WordEntry text={text} setText={setText} wordCount={wordArray.length} />
                 <ShuffleSlider
                     value={shuffleAmount}
                     setValue={setShuffleAmount}
